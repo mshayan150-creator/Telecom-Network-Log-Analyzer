@@ -38,3 +38,4 @@ double getHighestBilledUser(LogEntry logs[], int count, char *resultUID) {
     strcpy(resultUID, users[maxIndex]);
     return maxBill;
 }// Documentation added
+// Documentation added
