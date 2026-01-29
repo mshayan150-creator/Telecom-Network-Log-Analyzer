@@ -16,7 +16,7 @@
 */
 
 #include "telecom.h"   
-int getCongestedTowers(LogEntry logs[], int count, int threshold) {
+int getCongestedTowerCount(LogEntry logs[], int count, int threshold) {
     int congestedCount = 0;
 
     int towerIDs[MAX_LOGS] = {0};
