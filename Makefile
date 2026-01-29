@@ -16,6 +16,6 @@ $(TARGET): $(OBJ)
 %.o: %.c
 	$(CC) $(CFLAGS) -c $<
 
-# Clean rule: remove object files, executable, and generated .csv files
+# Clean rule: remove object files and executable
 clean:
-	rm -f *.o $(TARGET) *.csv
+	rm -f *.o $(TARGET)
