@@ -12,3 +12,4 @@ int countUserLogs(LogEntry logs[], int count, char *targetUID) {
 
     return found;
 }
+// Documentation added
