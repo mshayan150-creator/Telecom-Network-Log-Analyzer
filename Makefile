@@ -6,7 +6,7 @@ CFLAGS = -Wall -std=c99
 OBJ = main.o log_io.o analytics.o billing.o search.o
 
 # Final executable name
-TARGET = telecom_analyzer_[Redacted]
+TARGET = telecom_analyzer
 
 # Default rule: compile all .o files and link into executable
 $(TARGET): $(OBJ)
