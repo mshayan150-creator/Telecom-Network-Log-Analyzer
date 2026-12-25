@@ -1,6 +1,5 @@
 /*
     Name: Muhammad Shayan
-    Student ID: [Redacted]
     Due Date: January 30th, at 11:59pm
     Course: CIS*2500
 
