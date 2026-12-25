@@ -1,94 +1,40 @@
-\# Telecom Network Log Analyzer
+# Telecom Network Log Analyzer
 
+A modular C99 command-line application for analyzing telecom call-detail records, generating operational reports and investigating network congestion.
 
+## Capabilities
 
-A modular C-based system for processing and analyzing Telecom Call Detail Records (CDRs).
+- Load up to 2,000 records into a structured in-memory array.
+- Export successful and dropped-call records into separate CSV reports.
+- Identify towers exceeding a configurable dropped-call threshold.
+- Search subscriber activity by user identifier.
+- Calculate usage-based billing through a dedicated billing module.
 
+## Architecture
 
+| Module | Responsibility |
+| --- | --- |
+| log_io.c | CSV ingestion and filtered report generation |
+| analytics.c | Tower congestion analysis |
+| search.c | User activity lookup |
+| billing.c | Usage-based billing calculations |
+| main.c | Interactive command-line workflow |
+| telecom.h | Record definitions and shared interfaces |
 
-The program loads network logs from a CSV file, generates filtered reports, analyzes tower congestion, searches user activity, and calculates user billing.
+## Build and run
 
+Requires GCC and Make.
 
-
-\## Features
-
-
-
-\- CSV log parsing
-
-\- Success and dropped-call report generation
-
-\- Network tower congestion analysis
-
-\- User activity searching
-
-\- Telecom billing calculations
-
-\- Modular C architecture
-
-\- Makefile-based compilation
-
-
-
-\## Concepts Demonstrated
-
-
-
-\- C programming
-
-\- Structures
-
-\- Static arrays
-
-\- Functions and modular programming
-
-\- File I/O
-
-\- CSV parsing
-
-\- Searching and filtering
-
-\- Data aggregation
-
-\- Makefiles
-
-\- GCC
-
-
-
-\## Project Structure
-
-
-
-| File | Purpose |
-
-|---|---|
-
-| `log\_io.c` | Loads network logs and generates filtered reports |
-
-| `analytics.c` | Analyzes dropped calls and tower congestion |
-
-| `billing.c` | Calculates user billing and identifies the highest-billed user |
-
-| `search.c` | Searches for user activity |
-
-| `main.c` | Command-line interface and program execution |
-
-| `telecom.h` | Shared structures, constants, and function declarations |
-
-| `Makefile` | Automates compilation |
-
-
-
-\## Build
-
-
-
-Compile the project using:
-
-
-
-```bash
-
+```sh
 make
+./telecom_analyzer
+make clean
+```
 
+Run from the repository directory containing `network_logs.csv`. The interactive menu supports report generation, congestion analysis and user activity search. Reports are written to `success.csv` and `dropped.csv`.
+
+## Engineering considerations
+
+The implementation uses fixed-capacity arrays and local file processing. The billing module is separate from the interactive menu. Future improvements include dynamic storage, stronger input validation, indexed lookups and automated regression tests.
+
+Originally developed for CIS*2500 at the University of Guelph. Academic project by Muhammad Shayan.
